@@ -22,13 +22,10 @@ RUN pip install uv \
 # Copy the rest of the application code
 COPY . .
 
-# Default port for local development; Cloud Run overrides this automatically
-ENV PORT=8080
-
 # Expose port (optional; good practice)
 EXPOSE 8080
 
 # Start the FastAPI app with Uvicorn
 # Shell form allows $PORT to expand correctly at runtime
-CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --workers 4
+CMD uvicorn app.main:app --host 0.0.0.0 --port 8080 --workers 4
 
