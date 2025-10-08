@@ -26,6 +26,6 @@ COPY . .
 EXPOSE 8080
 
 # Start the FastAPI app with Uvicorn
-# Shell form allows $PORT to expand correctly at runtime
-CMD uvicorn app.main:app --host 0.0.0.0 --port 8080 --workers 4
-
+# Use 1 worker for Cloud Run (Cloud Run handles horizontal scaling)
+# Use shell form to allow environment variable expansion
+CMD uvicorn app.main:app --host 0.0.0.0 --port 8080 --workers 1
