@@ -25,13 +25,13 @@ class ModelManager:
         # ✅ FIXED: add `revision="main"`
         self.models["voice-activity-detection"] = Pipeline.from_pretrained(
             "pyannote/voice-activity-detection",
-            use_auth_token=hf_token,
+            token=hf_token,
             revision="main"
         ).to(device)
     
         self.models["speaker-diarization"] = Pipeline.from_pretrained(
             "pyannote/speaker-diarization-3.1",
-            use_auth_token=hf_token,
+            token=hf_token,
             revision="main"
         ).to(device)
     
