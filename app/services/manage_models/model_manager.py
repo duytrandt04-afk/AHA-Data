@@ -5,6 +5,7 @@ from app.models import Classifier
 from app.utils import get_dense_embedder, get_sparse_embedder_and_tokenizer
 from app.database.redis_client import get_redis_config
 
+
 class ModelManager:
     """Manages the lifecycle of ML models."""
 
@@ -21,15 +22,18 @@ class ModelManager:
         # Initialize LLM models
         self.models["classifier"] = Classifier(config=get_redis_config("task_classifier"))
 
-        # ✅ Updated syntax: use `token=` instead of `use_auth_token=`
+        # ✅ Updated syntax for pyannote pipelines
+        # `revision` must be specified explicitly (use "main" for latest stable version)
         self.models["voice-activity-detection"] = Pipeline.from_pretrained(
             "pyannote/voice-activity-detection",
-            token=hf_token
+            use_auth_token=hf_token,  # backward compatibility
+            revision="main"
         ).to(device)
 
         self.models["speaker-diarization"] = Pipeline.from_pretrained(
             "pyannote/speaker-diarization-3.1",
-            token=hf_token
+            use_auth_token=hf_token,
+            revision="main"
         ).to(device)
 
         # Embedding models
