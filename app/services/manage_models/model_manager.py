@@ -40,16 +40,14 @@ class ModelManager:
         print("Loading voice activity detection pipeline...")
         self.models["voice-activity-detection"] = Pipeline.from_pretrained(
             "pyannote/voice-activity-detection",
-            token=hf_token,
-            revision="main"
+            use_auth_token=hf_token,
         ).to(device)
         
         # Load speaker diarization pipeline
         print("Loading speaker diarization pipeline...")
         self.models["speaker-diarization"] = Pipeline.from_pretrained(
             "pyannote/speaker-diarization-3.1",
-            token=hf_token,
-            revision="main"
+            use_auth_token=hf_token,
         ).to(device)
         
         # Load embedding models
