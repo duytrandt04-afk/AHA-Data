@@ -36,4 +36,5 @@ pydub==0.25.1
 
 # ML
 sentence_transformers==5.0.0
-pyannote.audio
+pyannote.audio==3.1.1
+numpy==1.26.4
